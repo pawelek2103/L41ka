@@ -1,0 +1,12 @@
+diff --git a/src/shell/usbloader.c b/src/shell/usbloader.c
+--- a/src/shell/usbloader.c
++++ b/src/shell/usbloader.c
+@@ -30,7 +30,7 @@
+ #include <mach-o/reloc.h>
+ 
+ #define UPLOADSZ (1024 * 1024)
+-#define UPLOADSZ_MAX (1024 * 1024 * 128)
++#define UPLOADSZ_MAX (1024 * 1024 * 256)
+ 
+ uint8_t * loader_xfer_recv_data;
+ uint32_t loader_xfer_recv_count;

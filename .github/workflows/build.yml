@@ -27,9 +27,11 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      - name: Apply A13 KPF compatibility patch
+      - name: Apply A13 compatibility patches
         shell: bash
-        run: git -C src/payloads/PongoOS apply "$GITHUB_WORKSPACE/.github/patches/kpf-a13.patch"
+        run: |
+          git -C src/payloads/PongoOS apply "$GITHUB_WORKSPACE/.github/patches/kpf-a13.patch"
+          git -C src/payloads/PongoOS apply "$GITHUB_WORKSPACE/.github/patches/pongo-upload-256.patch"
 
       - name: Cache toolchain archive
         uses: actions/cache@v4
