@@ -1,0 +1,11 @@
+diff --git a/checkra1n/kpf/main.c b/checkra1n/kpf/main.c
+--- a/checkra1n/kpf/main.c
++++ b/checkra1n/kpf/main.c
+@@ -200,6 +200,7 @@ static void kpf_kernel_version_init(xnu_pf_range_t *text_const_range)
+     else if(strcmp(start, "T8010") == 0) gKernelVersion.machineConfig = 0x8010;
+     else if(strcmp(start, "T8011") == 0) gKernelVersion.machineConfig = 0x8011;
+     else if(strcmp(start, "T8015") == 0) gKernelVersion.machineConfig = 0x8015;
++    else if(strcmp(start, "T8030") == 0) gKernelVersion.machineConfig = 0x8030;
+     else                                 panic("Unknown machine config: %s", start);
+ 
+     printf("Detected Kernel version Darwin: %d.%d.%d xnu: %d.%d.%d.%d.%d~%d machine: %04hx\n", gKernelVersion.darwinMajor, gKernelVersion.darwinMinor, gKernelVersion.darwinRevision, gKernelVersion.xnuMajor, gKernelVersion.xnuMinor, gKernelVersion.xnuPatch, gKernelVersion.xnuFlags, gKernelVersion.xnuRevision, gKernelVersion.xnuRun, gKernelVersion.machineConfig);
