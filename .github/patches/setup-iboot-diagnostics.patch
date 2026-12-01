@@ -1,0 +1,34 @@
+diff --git a/src/control/TargetWorker.cpp b/src/control/TargetWorker.cpp
+--- a/src/control/TargetWorker.cpp
++++ b/src/control/TargetWorker.cpp
+@@ -643,13 +643,14 @@ namespace control {
+ 		{
+ 			if (!device.IsOpen() || !device.IsPwnedDFU())
+ 				PanicTarget(FaultReason::TargetStateChanged, command.request_id, command.opcode);
+-			SendStatus(command, Status::Success);
+ 			int rc = iBootPatcherSetup::Run(*device.AsPwnedDFU());
+ 			if (rc == LIBUSB_SUCCESS)
+ 				rc = device.AsPwnedDFU()->Abort();
++			L41KA_LOG(logging::Level::Info, "setup-iboot final rc=%d", rc);
+ 			if (rc != LIBUSB_SUCCESS)
+ 				PanicTarget(FaultReason::TargetUsbFailure, command.request_id, command.opcode,
+ 					static_cast<uint32_t>(rc));
++			SendStatus(command, Status::Success);
+ 			device.Close();
+ 			PublishConnection(device);
+ 		}
+diff --git a/src/rom-patcher/iBootPatcherSetup.cpp b/src/rom-patcher/iBootPatcherSetup.cpp
+--- a/src/rom-patcher/iBootPatcherSetup.cpp
++++ b/src/rom-patcher/iBootPatcherSetup.cpp
+@@ -341,7 +341,10 @@ namespace {
+ int iBootPatcherSetup::Run(usb::PwnedDFUDevice& device)
+ {
+ 	static_assert(sizeof(combined_stage2_payload) == combined_stage2_payload_len);
+-	return RunPayload(device, combined_stage2_payload, combined_stage2_payload_len);
++	int rc = RunPayload(device, combined_stage2_payload, combined_stage2_payload_len);
++	L41KA_LOG(logging::Level::Info, "setup-iboot CPID=%04x payload=%u rc=%d",
++		device.CPID(), static_cast<unsigned int>(combined_stage2_payload_len), rc);
++	return rc;
+ }
+ 
+ int iBootPatcherSetup::RunUploaded(usb::PwnedDFUDevice& device, size_t payload_length)

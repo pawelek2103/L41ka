@@ -31,6 +31,7 @@ jobs:
         shell: bash
         run: |
           git apply "$GITHUB_WORKSPACE/.github/patches/a13-exploit-reliability.patch"
+          git apply "$GITHUB_WORKSPACE/.github/patches/setup-iboot-diagnostics.patch"
           git -C src/payloads/PongoOS apply "$GITHUB_WORKSPACE/.github/patches/kpf-a13.patch"
           git -C src/payloads/PongoOS apply "$GITHUB_WORKSPACE/.github/patches/pongo-upload-256.patch"
 
