@@ -30,6 +30,7 @@ jobs:
       - name: Apply A13 compatibility patches
         shell: bash
         run: |
+          git apply "$GITHUB_WORKSPACE/.github/patches/a13-exploit-reliability.patch"
           git -C src/payloads/PongoOS apply "$GITHUB_WORKSPACE/.github/patches/kpf-a13.patch"
           git -C src/payloads/PongoOS apply "$GITHUB_WORKSPACE/.github/patches/pongo-upload-256.patch"
 
